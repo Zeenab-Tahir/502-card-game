@@ -4,6 +4,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeInDown } from 'react-native-reanimated';
+import { PageDecor } from '../components/PageDecor';
 import { COLORS } from '../constants/theme';
 import { GameRecord, HistorySource, isFirebaseConfigured, loadGameRecords } from '../services/history';
 
@@ -44,6 +45,7 @@ export default function HistoryScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <PageDecor page="history" />
       <Pressable onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} hitSlop={10}>
         <Text style={styles.back}>‹ Back</Text>
       </Pressable>

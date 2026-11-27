@@ -17,6 +17,7 @@ import { OpponentSeat } from '../components/OpponentSeat';
 import { PlayingCard } from '../components/PlayingCard';
 import { RoundSummaryModal } from '../components/RoundSummaryModal';
 import { SuitPickerModal } from '../components/SuitPickerModal';
+import { PageDecor } from '../components/PageDecor';
 import { BOT_NAMES, COLORS } from '../constants/theme';
 import { useGame } from '../hooks/useGame';
 import { isRedSuit, sortHand, SUIT_NAME, SUIT_SYMBOL } from '../logic/deck';
@@ -108,6 +109,7 @@ export default function GameScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
+      <PageDecor page="game" />
       {/* Top bar */}
       <View style={styles.topBar}>
         <GameButton title="⌂ Home" variant="ghost" small onPress={() => setConfirm('leave')} />

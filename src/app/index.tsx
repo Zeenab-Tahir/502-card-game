@@ -6,6 +6,7 @@ import Animated, { FadeInDown, FadeInUp } from 'react-native-reanimated';
 import { GameButton } from '../components/GameButton';
 import { Logo } from '../components/Logo';
 import { PlayingCard } from '../components/PlayingCard';
+import { PageDecor } from '../components/PageDecor';
 import { COLORS } from '../constants/theme';
 
 const FAN = [
@@ -19,6 +20,7 @@ const FAN = [
 export default function HomeScreen() {
   return (
     <SafeAreaView style={styles.safe}>
+      <PageDecor page="home" />
       <View style={styles.top}>
         <Animated.View entering={FadeInDown.duration(700)}>
           <Logo />

@@ -5,6 +5,7 @@ import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput,
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, { FadeInDown, LinearTransition } from 'react-native-reanimated';
 import { GameButton } from '../components/GameButton';
+import { PageDecor } from '../components/PageDecor';
 import { BOT_NAMES, COLORS } from '../constants/theme';
 
 export default function SetupScreen() {
@@ -17,6 +18,7 @@ export default function SetupScreen() {
 
   return (
     <SafeAreaView style={styles.safe}>
+      <PageDecor page="setup" />
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <Pressable onPress={() => router.back()} hitSlop={10}>
           <Text style={styles.back}>‹ Back</Text>
