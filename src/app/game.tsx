@@ -1,6 +1,6 @@
 // The game table: opponents on top, draw & discard piles in the middle, your hand at the bottom.
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Animated, {
@@ -46,6 +46,17 @@ export default function GameScreen() {
   const [confirm, setConfirm] = useState<'restart' | 'leave' | null>(null);
   const [saveStatus, setSaveStatus] = useState<SaveStatus>('idle');
   const savedGameId = useRef<string | null>(null);
+  // The game-over box is a Modal, which always sits on top of everything, so it
+  // has to be closed before going to another screen or it would cover it.
+  const [gameOverHidden, setGameOverHidden] = useState(false);
+
+  // Coming back to this screen (e.g. Back from History) shows the result again.
+  useFocusEffect(useCallback(() => setGameOverHidden(false), []));
+
+  const leaveGameOver = (go: () => void) => {
+    setGameOverHidden(true);
+    setTimeout(go, 150); // let the modal close first
+  };
 
   const me = state.players[HUMAN];
   const top = topCard(state);
@@ -248,12 +259,12 @@ export default function GameScreen() {
       />
 
       <GameOverModal
-        visible={state.phase === 'gameOver'}
+        visible={state.phase === 'gameOver' && !gameOverHidden}
         state={state}
         saveStatus={saveStatus}
         onPlayAgain={restart}
-        onNewGame={() => router.replace('/setup')}
-        onHistory={() => router.push('/history')}
+        onNewGame={() => leaveGameOver(() => router.replace('/setup'))}
+        onHistory={() => leaveGameOver(() => router.push('/history'))}
       />
 
       <ConfirmModal

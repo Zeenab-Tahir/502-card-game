@@ -1,5 +1,9 @@
 # 502 Cards — React Native (Expo)
 
+
+# to show firebase
+https://firestore.googleapis.com/v1/projects/game502/databases/(default)/documents/gameHistory
+
 A mobile version of the **502** card game (shedding game, 2–6 players, one 52-card deck).
 You play against 1–5 computer opponents. Black / red / yellow theme with an animated
 floating-cards background.
